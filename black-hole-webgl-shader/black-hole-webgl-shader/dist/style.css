@@ -1,0 +1,30 @@
+  background-color: #000;
+  margin: 0;
+  }
+
+  #glscreen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  #overlay {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    /* On top of WebGL */
+    pointer-events: none;
+    /* Let clicks pass through to the document for WebGL interaction if needed, 
+                           BUT we need to capture them for tesseract interaction.
+                           Actually, we will handle events on window/document in JS so this is fine. 
+                           Or we can set pointer-events: auto if we want the canvas to be the target.
+                           Let's stick to pointer-events: none and use global listeners to avoid blocking 
+                           any underlying interactions if they exist (though the blackhole uses doc listeners too). 
+                        */
+  }
